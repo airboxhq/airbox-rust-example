@@ -7,13 +7,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let data = client
         .messages()
-        .send(SendMessage {
+        .send_text(SendText {
             to: "+77011234567".into(),
-            channel: "whatsapp".into(),
-            kind: "text".into(),
-            text: Text {
-                body: "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.".into(),
-            },
+            body: "Hello! Your order #1042 is ready, and you can pick it up today until 8 pm.".into(),
+            channel: Some("whatsapp".into()),
             ..Default::default()
         })
         .idempotency_key("order-1042")
